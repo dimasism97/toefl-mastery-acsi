@@ -574,6 +574,18 @@ input[type=range]{width:100%;accent-color:var(--navy)}
 .ebv-m img{width:52%;max-width:230px;border-radius:10px;box-shadow:0 18px 40px rgba(5,8,40,.3)}
 @media (max-width:900px){.ebv{padding:0;align-items:flex-end}.ebv-in{height:auto;max-height:92vh;border-radius:24px 24px 0 0}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.mqc{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);padding:20px}.mqc h3{margin:4px 0 0;font-size:18px;letter-spacing:-.01em}
+.kbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.ksearch{flex:1 1 280px;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line-2);border-radius:14px;padding:0 14px;color:var(--mute)}
+.ksearch input{border:0;outline:0;background:transparent;font:inherit;font-size:15px;padding:13px 0;width:100%;color:var(--ink)}.ksearch:focus-within{border-color:var(--navy-2);box-shadow:0 0 0 3px rgba(76,82,224,.15)}
+.klist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}.kitem{display:flex;flex-direction:column;gap:5px;text-align:left;background:#fff;border:1px solid var(--line-2);border-radius:14px;padding:14px 16px;cursor:pointer;font:inherit;color:var(--ink);transition:transform .2s,box-shadow .2s}
+.kitem:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(13,16,48,.08)}.kitem b{font-size:17px;letter-spacing:-.01em}.kitem .ka{font-size:14px;color:var(--ink-2)}
+.kdet h4{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 0 6px}.karti{font-size:18px;font-weight:700;margin:12px 0 4px;color:var(--navy)}.ksec{margin-top:14px}
+.kchips{display:flex;flex-wrap:wrap;gap:6px}.kchip{border:1px solid var(--line-2);background:#fff;border-radius:999px;padding:5px 11px;font:inherit;font-size:13px;color:var(--ink)}button.kchip{cursor:pointer}button.kchip:hover{border-color:var(--navy-2)}
+.kchip.ok{background:var(--ok-bg);border-color:transparent;color:var(--ok-ink)}.kchip.bad{background:var(--bad-bg);border-color:transparent;color:var(--bad-ink)}
+.kex p{margin:4px 0}.kplay{border:0;background:var(--indigo-bg);color:var(--navy-2);border-radius:8px;width:28px;height:28px;display:inline-grid;place-items:center;cursor:pointer;vertical-align:middle}
+.kbar .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}.kbar .seg::-webkit-scrollbar{display:none}.kbar .seg button{white-space:nowrap}.kdet .row.between>div:first-child{min-width:0}.kdet h2{overflow-wrap:anywhere}
+@media (max-width:760px){.kbar .seg{width:100%}.kbar .seg button{padding:8px 10px;font-size:12.5px;flex:1 0 auto}.klist{grid-template-columns:1fr}}
+.kcall{margin-top:16px;background:var(--gold-3);color:var(--gold-ink);border-radius:14px;padding:12px 14px}.kcall p{margin:4px 0 0;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -609,6 +621,7 @@ function go(h){ if(location.hash==='#'+h) route(); else location.hash=h; }
 
 /* ================= ICONS ================= */
 const IC = {
+dict:'<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5"/><path d="M9 7h7M9 11h5"/>', search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>', vol:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>', star:'<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/>',
 ebook:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/>',
   home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
   book:'<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 4.5v17"/><path d="M9 7h7"/>',
@@ -713,9 +726,9 @@ async function getJSON(url){ if(!ST.cache[url]){ const r=await fetch(url); if(!r
 async function refreshMe(){ const r=await api('me'); if(r.ok) ST.me=r; return r; }
 
 /* ================= ROUTER & SHELL ================= */
-const VIEWS = { beranda:vHome, ecourse:vCourse, quiz:vQuiz, tryout:vTryout, realtest:vRealIntro, hasil:vResults, sertifikat:vCert, akun:vAccount, verifikasi:vVerify, ebook:vEbook };
-const NAV = [['beranda','home','Beranda',null],['ecourse','book','E-Course','ecourse'],['quiz','spark','Mini Quiz','quiz'],['ebook','ebook','E-book','ebook'],['tryout','target','Try Out','tryout'],['realtest','shield','Real Test','realtest'],['hasil','trophy','Hasil & Sertifikat',null],['akun','user','Profil Saya',null]];
-const TITLES = {beranda:['Dashboard','Beranda'],ecourse:['Belajar','E-Course 30 pertemuan'],quiz:['Latihan','Mini Quiz'],ebook:['Belajar','E-book TOEFL ITP Series'],tryout:['Latihan','Try Out'],realtest:['Ujian','Real Test'],hasil:['Pencapaian','Hasil & Sertifikat'],sertifikat:['Pencapaian','Sertifikat'],akun:['Akun','Profil Saya']};
+const VIEWS = { beranda:vHome, ecourse:vCourse, quiz:vQuiz, tryout:vTryout, realtest:vRealIntro, hasil:vResults, sertifikat:vCert, akun:vAccount, verifikasi:vVerify, ebook:vEbook, kamus:vKamus };
+const NAV = [['beranda','home','Beranda',null],['ecourse','book','E-Course','ecourse'],['quiz','spark','Mini Quiz','quiz'],['ebook','ebook','E-book','ebook'],['kamus','dict','Kamus',null],['tryout','target','Try Out','tryout'],['realtest','shield','Real Test','realtest'],['hasil','trophy','Hasil & Sertifikat',null],['akun','user','Profil Saya',null]];
+const TITLES = {beranda:['Dashboard','Beranda'],ecourse:['Belajar','E-Course 30 pertemuan'],quiz:['Latihan','Mini Quiz'],ebook:['Belajar','E-book TOEFL ITP Series'],kamus:['Belajar','Kamus & Tesaurus'],tryout:['Latihan','Try Out'],realtest:['Ujian','Real Test'],hasil:['Pencapaian','Hasil & Sertifikat'],sertifikat:['Pencapaian','Sertifikat'],akun:['Akun','Profil Saya']};
 const TABS = ['beranda','ecourse','ebook','tryout','realtest','hasil'];
 const TABL = {beranda:'Beranda',ecourse:'Kursus',ebook:'E-book',tryout:'Try Out',realtest:'Real Test',hasil:'Hasil'};
 addEventListener('hashchange', route);
@@ -868,7 +881,7 @@ async function vHome(){
   const ec=await getJSON('data/ecourse.json');
   const upcoming=ec.meetings.filter(m=>!doneSet.has(m.no)).slice(0,8), next=upcoming[0];
   const weak=load('acsi_weak',null), first=firstName(p), target=Number(p.target_skor)||0, pct=profilePct(p);
-  const doneTO=new Set(tos.map(h=>String(h.paket).padStart(2,'0'))); let nextTO=''; for(let i=1;i<=33;i++){ const k=String(i).padStart(2,'0'); if(!doneTO.has(k)){ nextTO=k; break; } }
+  const doneTO=new Set(tos.map(h=>String(h.paket).padStart(2,'0'))); let nextTO=''; { const c0=await getJSON('data/catalog.json').catch(()=>({tryout:[]})); const nx=c0.tryout.find(x=>!doneTO.has(x.pk)); if(nx) nextTO=nx.pk; }
   const grad=['linear-gradient(135deg,#232891,#4C52E0)','linear-gradient(135deg,#0A0D38,#232891)','linear-gradient(135deg,#7A5713,#C3963F)'];
   const hour=new Date().getHours(), salam=hour<11?'Selamat pagi':hour<15?'Selamat siang':hour<19?'Selamat sore':'Selamat malam';
   const tip=TIPS[new Date().getDate()%TIPS.length];
@@ -982,43 +995,102 @@ function bindQuiz(scope,qs,pre,cb){ qs.forEach((q,i)=>{ const card=scope.querySe
     if(!ok) card.classList.add('shake'); setTimeout(()=>card.classList.remove('shake'),500); const w=card.querySelector('.why'); if(w) w.hidden=false; if(cb) cb(i,ok); }); }); }
 
 /* ================= MINI QUIZ (kartu geser) ================= */
-async function vQuiz(){
-  const d=await getJSON('data/mini.json');
-  const all=[...d.listen.map(q=>({...q,s:'Listening'})),...d.structure.map(q=>({...q,s:'Structure'})),...d.written.map(q=>({...q,s:'Written Expression'})),...d.reading.map(q=>({...q,s:'Reading'}))];
-  const S=load('acsi_mini2',{ans:{},cur:0,done:false});
+async function vQuiz(arg){
+  const idx=await getJSON('data/mq/index.json').catch(()=>[]);
+  if(arg==='diag') return runQuiz(await diagCfg());
+  const m=idx.find(x=>x.id===arg); if(m) return runQuiz(await mqCfg(m));
+  const card=(href,tag,title,sub,key,n)=>{ const st=load(key,null), done=st&&st.done, part=st&&!done&&Object.keys(st.ans||{}).length;
+    return `<a class="card lift mqc" href="${href}"><div class="row between"><span class="pill ${done?'ok':part?'warn':'line'}">${done?ic('check',12)+' '+(st.score??'')+'/'+n:part?'● Lanjutkan':'Baru'}</span><b class="note" style="font-weight:800;color:var(--gold-ink)">${esc(tag)}</b></div>
+      <h3>${esc(title)}</h3><span class="note">${esc(sub)}</span>${done?`<div class="bar" style="margin-top:4px"><i style="width:${(st.score||0)/n*100}%"></i></div>`:''}</a>`; };
+  const doneN=idx.filter(x=>(load('acsi_mq_'+x.id,{}).done)).length;
+  M().innerHTML=`<div class="phead"><div><p class="eyebrow">Latihan singkat · pembahasan langsung</p><h1>Mini Quiz</h1>
+      <p class="lead">${idx.length} paket @25 soal (5 Listening · 6 Structure · 6 Written · 8 Reading) plus 1 mini test diagnostik. Setiap jawaban dilengkapi pembahasan berbahasa Indonesia.${DEMO?' <b>Versi demo: 3 paket pertama.</b>':''}</p></div>
+      ${idx.length?`<span class="pill gold">${doneN}/${idx.length} selesai</span>`:''}</div>
+    <div class="grid g4 stagger">${card('#quiz/diag','DIAGNOSTIK','Mini Test','20 soal · gambaran awal skor','acsi_mini2',20)}${idx.map(x=>card('#quiz/'+x.id,x.id,x.title,'25 soal · ±20 menit','acsi_mq_'+x.id,25)).join('')}</div>`;
+  animateIn(M());
+}
+async function diagCfg(){ const d=await getJSON('data/mini.json');
+  return {key:'acsi_mini2',eyebrow:'Mini quiz diagnostik',title:'Mini Test · 20 soal',label:'Mini Test 20 soal',passages:[d.passage],
+    all:[...d.listen.map(q=>({...q,s:'Listening'})),...d.structure.map(q=>({...q,s:'Structure'})),...d.written.map(q=>({...q,s:'Written Expression'})),...d.reading.map(q=>({...q,s:'Reading',p:0}))]}; }
+async function mqCfg(m){ const d=await getJSON('data/mq/'+m.id+'.json');
+  return {key:'acsi_mq_'+m.id,eyebrow:'Mini Quiz '+m.id,title:d.title,label:'Mini Quiz '+m.id,passages:d.passages.map(p=>p.text),
+    all:[...d.listen.map(q=>({...q,s:'Listening'})),...d.structure.map(q=>({...q,s:'Structure'})),...d.written.map(q=>({...q,s:'Written Expression'})),...d.passages.flatMap((p,j)=>p.qs.map(q=>({...q,s:'Reading',p:j})))]}; }
+function runQuiz(C){
+  const all=C.all, N=all.length, S=load(C.key,{ans:{},cur:0,done:false});
+  const firstR={}; all.forEach((q,i)=>{ if(q.s==='Reading'&&firstR[q.p]===undefined) firstR[q.p]=i; });
   if(S.done) return quizResult();
   render();
   function render(){
     const q=all[S.cur], i=S.cur, n=Object.keys(S.ans).length;
-    M().innerHTML=`<div class="phead"><div><p class="eyebrow">Mini quiz diagnostik</p><h1>Mini Test · 20 soal</h1></div><span class="pill gold">${n}/20 terjawab</span></div>
-      <div class="prog light" style="margin-bottom:20px"><i style="width:${(i+1)/20*100}%"></i></div>
+    M().innerHTML=`<div class="phead"><div><p class="eyebrow"><a href="#quiz" style="color:inherit">${ic('left',12)} Mini Quiz</a> · ${esc(C.eyebrow)}</p><h1>${esc(C.title)}</h1></div><span class="pill gold">${n}/${N} terjawab</span></div>
+      <div class="prog light" style="margin-bottom:20px"><i style="width:${(i+1)/N*100}%"></i></div>
       <div class="qstage" id="qs"><div class="q"><div class="row" style="justify-content:space-between"><p class="eyebrow" style="margin:0">${q.s} · Soal ${i+1}</p><span class="note">${q.s==='Written Expression'?'Pilih bagian yang SALAH':''}</span></div>
-        ${q.s==='Listening'?`<audio controls preload="none" src="${esc(q.audio)}" style="width:100%"></audio><p class="qtext">${esc(q.q)}</p>`:q.s==='Reading'?`<details ${i===15?'open':''}><summary class="note" style="cursor:pointer">Baca teks bacaan</summary><div class="passage" style="margin-top:8px;max-height:260px">${d.passage.map(p=>`<p>${esc(p)}</p>`).join('')}</div></details><p class="qtext">${esc(q.q)}</p>`:`<p class="qtext">${q.s==='Written Expression'?weMark(q.q):esc(q.q).replace('____','<b>________</b>')}</p>`}
+        ${q.s==='Listening'?`<audio controls preload="none" src="${esc(q.audio)}" style="width:100%"></audio><p class="qtext">${esc(q.q)}</p>`:q.s==='Reading'?`<details ${i===firstR[q.p]?'open':''}><summary class="note" style="cursor:pointer">Baca teks bacaan ${C.passages.length>1?q.p+1:''}</summary><div class="passage" style="margin-top:8px;max-height:260px">${C.passages[q.p].map(p=>`<p>${esc(p)}</p>`).join('')}</div></details><p class="qtext">${esc(q.q)}</p>`:`<p class="qtext">${q.s==='Written Expression'?weMark(q.q):esc(q.q).replace('____','<b>________</b>')}</p>`}
         <div class="opts">${q.opts.map((o,j)=>`<button class="opt ${S.ans[i]===L4[j]?'sel':''}" data-l="${L4[j]}"><span class="k">${L4[j]}</span><span>${esc(o)}</span></button>`).join('')}</div></div></div>
       <p class="swipehint">Geser kartu ke kiri/kanan untuk pindah soal</p>
       <div class="bottombar" style="margin-top:14px"><button class="btn btn-ghost" id="pv" ${i===0?'disabled':''}>${ic('left')}</button>
-        <div class="row" style="gap:5px">${all.map((_,k)=>`<span style="width:${k===i?18:7}px;height:7px;border-radius:9px;background:${k===i?'var(--navy)':S.ans[k]?'var(--gold)':'#D3D7E3'};transition:all .3s" aria-hidden="true"></span>`).join('')}</div>
-        ${i<19?`<button class="btn btn-primary" id="nx">${ic('right')}</button>`:`<button class="btn btn-gold" id="fin">Periksa</button>`}</div>`;
-    $$('.opt').forEach(o=>o.onclick=()=>{ S.ans[i]=o.dataset.l; save('acsi_mini2',S); $$('.opt').forEach(x=>x.classList.toggle('sel',x===o)); vibe(8); setTimeout(()=>{ if(S.cur<19){ S.cur++; save('acsi_mini2',S); render(); slideCard(1); } else render(); },260); });
-    const nav=dl=>{ const t=S.cur+dl; if(t<0||t>19) return; S.cur=t; save('acsi_mini2',S); render(); slideCard(dl); };
+        <div class="row" style="gap:4px;flex-wrap:wrap;justify-content:center">${all.map((_,k)=>`<span style="width:${k===i?16:6}px;height:6px;border-radius:9px;background:${k===i?'var(--navy)':S.ans[k]?'var(--gold)':'#D3D7E3'};transition:all .3s" aria-hidden="true"></span>`).join('')}</div>
+        ${i<N-1?`<button class="btn btn-primary" id="nx">${ic('right')}</button>`:`<button class="btn btn-gold" id="fin">Periksa</button>`}</div>`;
+    $$('.opt').forEach(o=>o.onclick=()=>{ S.ans[i]=o.dataset.l; save(C.key,S); $$('.opt').forEach(x=>x.classList.toggle('sel',x===o)); vibe(8); setTimeout(()=>{ if(S.cur<N-1){ S.cur++; save(C.key,S); render(); slideCard(1); } else render(); },260); });
+    const nav=dl=>{ const t=S.cur+dl; if(t<0||t>N-1) return; S.cur=t; save(C.key,S); render(); slideCard(dl); };
     $('#pv').onclick=()=>nav(-1); if($('#nx')) $('#nx').onclick=()=>nav(1);
-    if($('#fin')) $('#fin').onclick=()=>{ const left=20-Object.keys(S.ans).length; if(left) confirmSheet('Periksa sekarang?',`${left} soal belum dijawab dan akan dihitung salah.`,'Periksa',finish); else finish(); };
+    if($('#fin')) $('#fin').onclick=()=>{ const left=N-Object.keys(S.ans).length; if(left) confirmSheet('Periksa sekarang?',`${left} soal belum dijawab dan akan dihitung salah.`,'Periksa',finish); else finish(); };
     swipe($('#qs'),()=>nav(1),()=>nav(-1),{follow:()=>$('#qs .q')});
   }
-  function finish(){ S.done=true; save('acsi_mini2',S); const c=all.filter((q,i)=>S.ans[i]===q.key).length; api('logQuiz',{label:'Mini Test 20 soal',benar:c,jumlah:20}); quizResult(); }
+  function finish(){ const c=all.filter((q,i)=>S.ans[i]===q.key).length; S.done=true; S.score=c; save(C.key,S); api('logQuiz',{label:C.label,benar:c,jumlah:N}); quizResult(); }
   function quizResult(){
-    const per={Listening:[0,5],Structure:[0,10],Reading:[0,5]}; let c=0;
-    all.forEach((q,i)=>{ const k=q.s==='Written Expression'?'Structure':q.s; if(S.ans[i]===q.key){ c++; per[k][0]++; } });
-    const est=Math.round(310+c/20*(600-310));
-    M().innerHTML=`<section class="score">${aurora()}<div class="gauge">${gaugeSVG(c/20)}<div class="v"><b data-count="${c}">${c}</b><span>dari 20 benar · ±${est}</span></div></div>
-      <div><p class="eyebrow" style="color:var(--gold-2)">Hasil mini test</p><h2 style="color:#fff;margin-bottom:12px">${c>=15?'Mantap! Fondasi Anda kuat.':c>=10?'Bagus, tinggal dipoles.':'Awal yang baik — ayo bangun dasarnya.'}</h2>
-        <div class="secs3">${Object.entries(per).map(([k,v])=>`<div><b>${v[0]}/${v[1]}</b><span>${k}</span><div class="bar"><i data-w="${v[0]/v[1]*100}%"></i></div></div>`).join('')}</div></div></section>
-      <div class="row" style="margin:16px 0"><button class="btn btn-ghost" id="mre">Ulangi</button>${ST.me.profil.akses.includes('tryout')?`<a class="btn btn-primary" href="#tryout">Lanjut try out lengkap ${ic('right')}</a>`:''}</div>
-      <div class="grid stagger">${all.map((q,i)=>`<div class="card" style="display:flex;gap:12px;align-items:flex-start"><span class="pill ${S.ans[i]===q.key?'ok':'bad'}">${i+1}</span><div><div class="note">${q.s}</div><div>Jawaban Anda: <b>${S.ans[i]||'—'}</b> · Kunci: <b>${q.key}</b> — ${esc(q.opts[L4.indexOf(q.key)])}</div>${q.why?`<div class="note" style="margin-top:4px">${esc(q.why)}</div>`:''}</div></div>`).join('')}</div>
-      <p class="note">Perkiraan dari 20 soal hanya gambaran awal; skor akurat dari try out 140 soal.</p>`;
-    animateIn(M()); gaugeAnim(c/20); if(c>=15) confetti();
-    $('#mre').onclick=()=>{ drop('acsi_mini2'); vQuiz(); };
+    const per={Listening:[0,0],Structure:[0,0],Reading:[0,0]}; let c=0;
+    all.forEach((q,i)=>{ const k=q.s==='Written Expression'?'Structure':q.s; per[k][1]++; if(S.ans[i]===q.key){ c++; per[k][0]++; } });
+    const est=Math.round(310+c/N*(600-310));
+    M().innerHTML=`<section class="score">${aurora()}<div class="gauge">${gaugeSVG(c/N)}<div class="v"><b data-count="${c}">${c}</b><span>dari ${N} benar · ±${est}</span></div></div>
+      <div><p class="eyebrow" style="color:var(--gold-2)">Hasil ${esc(C.label)}</p><h2 style="color:#fff;margin-bottom:12px">${c>=N*.75?'Mantap! Fondasi Anda kuat.':c>=N*.5?'Bagus, tinggal dipoles.':'Awal yang baik — ayo bangun dasarnya.'}</h2>
+        <div class="secs3">${Object.entries(per).map(([k,v])=>`<div><b>${v[0]}/${v[1]}</b><span>${k}</span><div class="bar"><i data-w="${v[1]?v[0]/v[1]*100:0}%"></i></div></div>`).join('')}</div></div></section>
+      <div class="row" style="margin:16px 0"><button class="btn btn-ghost" id="mre">Ulangi</button><a class="btn btn-soft" href="#quiz">${ic('left',15)} Daftar mini quiz</a>${ST.me.profil.akses.includes('tryout')?`<a class="btn btn-primary" href="#tryout">Try out lengkap ${ic('right')}</a>`:''}</div>
+      <div class="grid stagger">${all.map((q,i)=>`<div class="card" style="display:flex;gap:12px;align-items:flex-start"><span class="pill ${S.ans[i]===q.key?'ok':'bad'}">${i+1}</span><div><div class="note">${q.s}${q.s==='Listening'&&q.script?' · '+esc(q.script.join(' / ')):''}</div><div>${q.s!=='Listening'&&q.s!=='Written Expression'&&q.s!=='Structure'?'<b>'+esc(q.q)+'</b><br>':''}Jawaban Anda: <b>${S.ans[i]||'—'}</b> · Kunci: <b>${q.key}</b> — ${esc(q.opts[L4.indexOf(q.key)])}</div>${q.why?`<div class="note" style="margin-top:4px">${esc(q.why)}</div>`:''}</div></div>`).join('')}</div>
+      <p class="note">Perkiraan skor dari ${N} soal hanya gambaran awal; skor akurat dari try out 140 soal.</p>`;
+    animateIn(M()); gaugeAnim(c/N); if(c>=N*.75) confetti();
+    $('#mre').onclick=()=>{ drop(C.key); runQuiz(C); };
   }
+}
+
+/* ================= KAMUS & TESAURUS ================= */
+function speak(t){ try{ const u=new SpeechSynthesisUtterance(t); u.lang='en-US'; u.rate=.9; const v=speechSynthesis.getVoices().find(v=>/^en(-|_)US/i.test(v.lang))||speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang)); if(v) u.voice=v; speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){ toast('Perangkat ini tidak mendukung suara.','bad'); } }
+async function vKamus(arg){
+  M().innerHTML=`<div class="skel" style="height:120px;margin-top:12px"></div><div class="skel mt" style="height:420px"></div>`;
+  let K; try{ K=await getJSON('data/kamus.json'); }catch(e){ M().innerHTML='<div class="empty">Kamus gagal dimuat. Periksa koneksi lalu muat ulang.</div>'; return; }
+  const fav=new Set(load('acsi_fav',[])); let q='', lv=load('acsi_klv',0), lim=40;
+  const LVS=[['Semua',()=>true],['Dasar',e=>e.lvl==='A2'||e.lvl==='B1'],['Menengah',e=>e.lvl==='B2'],['Lanjut',e=>e.lvl==='C1'],[ic('star',13)+' Favorit',e=>fav.has(e.w)]];
+  M().innerHTML=`<div class="phead"><div><p class="eyebrow">Kamus & Tesaurus</p><h1>${K.length} kosakata kunci TOEFL</h1>
+      <p class="lead">Arti, penjelasan bahasa Indonesia, sinonim, antonim, kolokasi, contoh kalimat, famili kata, dan jebakan yang sering muncul di soal.</p></div></div>
+    <div class="kbar"><label class="ksearch">${ic('search',18)}<input id="kq" type="search" placeholder="Cari kata Inggris, arti, atau sinonim…" autocomplete="off" autocapitalize="none"></label>
+      <div class="seg" role="tablist">${LVS.map((l,k)=>`<button data-k="${k}" aria-pressed="${k===lv}">${l[0]}</button>`).join('')}</div></div>
+    <p class="note" id="kn" style="margin:12px 2px"></p><div id="kl" class="klist"></div><div id="km" style="text-align:center;margin:18px 0"></div>`;
+  const score=e=>{ if(!q) return 1; const w=e.w.toLowerCase(); if(w===q) return 100; if(w.startsWith(q)) return 50; if(w.includes(q)) return 30;
+    if(e.sin.some(x=>x.toLowerCase().includes(q))) return 20; if(e.arti.toLowerCase().includes(q)) return 15; if(e.ant.some(x=>x.toLowerCase().includes(q))||e.fam.some(x=>x.toLowerCase().includes(q))) return 10; return 0; };
+  const list=()=>{ const f=LVS[lv][1]; return K.filter(f).map(e=>[score(e),e]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]||a[1].w.localeCompare(b[1].w)).map(x=>x[1]); };
+  const draw=()=>{ const L=list(); $('#kn').textContent=L.length?`${L.length} kata${q?' cocok dengan “'+q+'”':''}`:'';
+    $('#kl').innerHTML=L.length?L.slice(0,lim).map(e=>`<button class="kitem" data-w="${esc(e.w)}"><div class="row between" style="gap:8px"><b>${esc(e.w)}</b><span class="row" style="gap:6px">${fav.has(e.w)?`<span style="color:var(--gold)">${ic('star',13)}</span>`:''}<span class="pill line">${esc(e.pos)}</span><span class="pill ${e.lvl==='C1'?'gold':''}">${e.lvl}</span></span></div><span class="ka">${esc(e.arti)}</span><span class="note">${esc(e.sin.slice(0,4).join(' · '))}</span></button>`).join('')
+      :`<div class="empty">${lv===4&&!fav.size?'Belum ada kata favorit. Ketuk ★ pada detail kata untuk menyimpannya.':'Tidak ada kata yang cocok. Coba ejaan lain atau kata dasar.'}</div>`;
+    $('#km').innerHTML=L.length>lim?`<button class="btn btn-soft" id="kmore">Tampilkan lebih banyak (${L.length-lim} lagi)</button>`:'';
+    if($('#kmore')) $('#kmore').onclick=()=>{ lim+=60; draw(); };
+    $$('.kitem').forEach(b=>b.onclick=()=>kDetail(b.dataset.w)); };
+  const kDetail=w=>{ const e=K.find(x=>x.w===w); if(!e) return; const has=x=>K.some(k=>k.w.toLowerCase()===x.toLowerCase());
+    const chips=(arr,cls)=>arr.length?arr.map(x=>has(x)?`<button class="kchip ${cls}" data-go="${esc(x)}">${esc(x)}</button>`:`<span class="kchip ${cls}">${esc(x)}</span>`).join(''):'<span class="note">—</span>';
+    const sh=sheet(`<div class="kdet"><div class="row between" style="align-items:flex-start;gap:10px"><div><p class="eyebrow" style="margin:0">${esc(e.pos)} · level ${e.lvl}</p><h2 style="font-size:30px;margin:2px 0 0">${esc(e.w)}</h2></div>
+        <div class="row" style="gap:8px"><button class="btn btn-soft btn-sm" data-say="${esc(e.w)}" aria-label="Dengarkan">${ic('vol',16)} Dengar</button><button class="btn btn-sm ${fav.has(e.w)?'btn-gold':'btn-ghost'}" id="kfav" aria-label="Favorit">${ic('star',16)}</button></div></div>
+      <p class="karti">${esc(e.arti)}</p><p>${esc(e.jelas)}</p>
+      <div class="ksec"><h4>Sinonim</h4><div class="kchips">${chips(e.sin,'ok')}</div></div>
+      <div class="ksec"><h4>Antonim</h4><div class="kchips">${chips(e.ant,'bad')}</div></div>
+      <div class="ksec"><h4>Kolokasi (pasangan kata yang lazim)</h4><div class="kchips">${chips(e.kol,'')}</div></div>
+      <div class="ksec kex"><h4>Contoh kalimat</h4><p><button class="kplay" data-say="${esc(e.en)}" aria-label="Dengarkan contoh">${ic('vol',14)}</button> ${esc(e.en)}</p><p class="note">${esc(e.id)}</p></div>
+      ${e.toefl?`<div class="kcall"><b>${ic('target',14)} Catatan TOEFL</b><p>${esc(e.toefl)}</p></div>`:''}
+      ${e.fam.length?`<div class="ksec"><h4>Famili kata</h4><div class="kchips">${chips(e.fam,'')}</div></div>`:''}</div>`);
+    sh.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(b.dataset.say));
+    sh.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>kDetail(K.find(k=>k.w.toLowerCase()===b.dataset.go.toLowerCase()).w));
+    sh.querySelector('#kfav').onclick=ev=>{ fav.has(e.w)?fav.delete(e.w):fav.add(e.w); save('acsi_fav',[...fav]); ev.currentTarget.classList.toggle('btn-gold',fav.has(e.w)); ev.currentTarget.classList.toggle('btn-ghost',!fav.has(e.w)); draw(); }; };
+  let tm; $('#kq').oninput=ev=>{ clearTimeout(tm); tm=setTimeout(()=>{ q=ev.target.value.trim().toLowerCase(); lim=40; draw(); },120); };
+  $$('.seg button').forEach(b=>b.onclick=()=>{ lv=+b.dataset.k; save('acsi_klv',lv); $$('.seg button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.k===lv)); segs(M()); lim=40; draw(); });
+  segs(M()); draw(); if(arg) kDetail(arg);
 }
 function gaugeSVG(){ return `<svg viewBox="0 0 230 130"><path d="M20 120 A95 95 0 0 1 210 120" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="16" stroke-linecap="round"/><path id="gfg" d="M20 120 A95 95 0 0 1 210 120" fill="none" stroke="url(#gg2)" stroke-width="16" stroke-linecap="round" stroke-dasharray="299" stroke-dashoffset="299"/><defs><linearGradient id="gg2"><stop offset="0" stop-color="#7C83FF"/><stop offset=".6" stop-color="#E8CC8E"/><stop offset="1" stop-color="#C9A25A"/></linearGradient></defs></svg>`; }
 function gaugeAnim(p){ const g=$('#gfg'); if(!g) return; requestAnimationFrame(()=>requestAnimationFrame(()=>{ g.style.transition='stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)'; g.style.strokeDashoffset=299*(1-Math.max(0,Math.min(1,p))); })); }
@@ -1052,7 +1124,7 @@ async function vTryout(arg){
   if(ST.test&&ST.test.done&&ST.test.result) return renderTOResult();
   const cat=await getJSON('data/catalog.json'); if(arg&&cat.tryout.some(x=>x.pk===arg)) return startTO(arg);
   const by={}; ST.me.hasil.filter(h=>h.jenis==='tryout').forEach(h=>{ const k=String(h.paket).padStart(2,'0'); (by[k]=by[k]||[]).push(Number(h.total)||0); });
-  const LV=[['Standar','Paket 01–13 · membangun dasar'],['Menengah','Paket 14–23 · variasi lebih menantang'],['Lanjutan','Paket 24–33 · setara soal tersulit']];
+  const LV=[['Standar','Paket 01–13 & 54–63 · membangun dasar'],['Menengah','Paket 14–23 & 64–73 · variasi lebih menantang'],['Lanjutan','Paket 24–33 & 74–83 · setara soal tersulit']];
   let lv=load('acsi_lv',0);
   M().innerHTML=`<div class="phead"><div><p class="eyebrow">Try out</p><h1>${cat.tryout.length} paket simulasi TOEFL ITP</h1><p class="lead">140 soal per paket. Nilai, analisis kelemahan, dan pembahasan keluar seketika. Jawaban tersimpan otomatis.${DEMO?' <b>Versi demo: 3 paket pertama.</b>':''}</p></div>
       <div class="seg" role="tablist">${LV.map((l,k)=>`<button data-lv="${k}" aria-pressed="${k===lv}">${l[0]}</button>`).join('')}</div></div><div id="lvdesc" class="note" style="margin:-8px 0 16px;font-weight:600"></div><div id="pk" class="grid g4"></div>`;

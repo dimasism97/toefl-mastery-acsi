@@ -402,7 +402,7 @@ function bank_(pks) {
 }
 function pool_() {
   var out = [];
-  setting_('REALTEST_POOL', '34-53').split(/[,\s]+/).filter(String).forEach(function (x) {
+  setting_('REALTEST_POOL', '34-53,84-103').split(/[,\s]+/).filter(String).forEach(function (x) {
     var m = x.match(/^(\d+)-(\d+)$/);
     if (m) for (var i = Number(m[1]); i <= Number(m[2]); i++) out.push(String(i).padStart(2, '0'));
     else out.push(String(Number(x)).padStart(2, '0'));
